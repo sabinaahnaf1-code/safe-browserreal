@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=240, initial-scale=1, maximum-scale=1, user-scalable=no">
+
+<title>Safe Browser</title>
+
+<style>
+body{
+  background:#000;
+  color:#0f0;
+  font-family: Arial;
+  text-align:center;
+  margin:0;
+}
+h3{margin:6px 0;}
+input,button{
+  width:90%;
+  font-size:14px;
+  margin:4px 0;
+}
+button{
+  padding:6px;
+}
+.mode{
+  font-size:12px;
+  color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<h3>Safe Browser</h3>
+<div class="mode">Default: Safe Mode (No Glitch)</div>
+
+<input id="url" placeholder="example.com">
+
+<button onclick="safe()">SAFE (Text)</button>
+<button onclick="direct()">DIRECT (May Glitch)</button>
+
+<hr>
+
+<button onclick="openSafe('https://google.com')">Google</button>
+<button onclick="openSafe('https://en.wikipedia.org')">Wikipedia</button>
+<button onclick="openSafe('https://lite.duckduckgo.com')">DuckDuckGo</button>
+
+<script>
+function fix(u){
+  if(!u.startsWith("http")) u="https://"+u;
+  return u;
+}
+function safe(){
+  let u = fix(url.value);
+  location.href =
+  "https://textise.net/showtext.aspx?strURL="
+  + encodeURIComponent(u);
+}
+function direct(){
+  location.href = fix(url.value);
+}
+function openSafe(u){
+  location.href =
+  "https://textise.net/showtext.aspx?strURL="
+  + encodeURIComponent(u);
+}
+</script>
+
+</body>
+</html>
